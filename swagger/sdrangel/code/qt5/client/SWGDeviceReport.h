@@ -44,6 +44,7 @@
 #include "SWGRemoteInputReport.h"
 #include "SWGRemoteOutputReport.h"
 #include "SWGRemoteTCPInputReport.h"
+#include "SWGRFNMInputReport.h"
 #include "SWGRtlSdrReport.h"
 #include "SWGSDRPlayReport.h"
 #include "SWGSDRPlayV3Report.h"
@@ -142,6 +143,9 @@ public:
 
     SWGRemoteTCPInputReport* getRemoteTcpInputReport();
     void setRemoteTcpInputReport(SWGRemoteTCPInputReport* remote_tcp_input_report);
+
+    SWGRFNMInputReport* getRfnmInputReport();
+    void setRfnmInputReport(SWGRFNMInputReport* rfnm_input_report);
 
     SWGSDRPlayReport* getSdrPlayReport();
     void setSdrPlayReport(SWGSDRPlayReport* sdr_play_report);
@@ -251,6 +255,9 @@ private:
 
     SWGRemoteTCPInputReport* remote_tcp_input_report;
     bool m_remote_tcp_input_report_isSet;
+
+    SWGRFNMInputReport* rfnm_input_report;
+    bool m_rfnm_input_report_isSet;
 
     SWGSDRPlayReport* sdr_play_report;
     bool m_sdr_play_report_isSet;

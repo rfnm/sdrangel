@@ -98,6 +98,8 @@ SWGDeviceSettings::SWGDeviceSettings() {
     m_remote_input_settings_isSet = false;
     remote_tcp_input_settings = nullptr;
     m_remote_tcp_input_settings_isSet = false;
+    rfnm_input_settings = nullptr;
+    m_rfnm_input_settings_isSet = false;
     sdr_play_settings = nullptr;
     m_sdr_play_settings_isSet = false;
     sdr_play_v3_settings = nullptr;
@@ -206,6 +208,8 @@ SWGDeviceSettings::init() {
     m_remote_input_settings_isSet = false;
     remote_tcp_input_settings = new SWGRemoteTCPInputSettings();
     m_remote_tcp_input_settings_isSet = false;
+    rfnm_input_settings = new SWGRFNMInputSettings();
+    m_rfnm_input_settings_isSet = false;
     sdr_play_settings = new SWGSDRPlaySettings();
     m_sdr_play_settings_isSet = false;
     sdr_play_v3_settings = new SWGSDRPlayV3Settings();
@@ -341,6 +345,10 @@ SWGDeviceSettings::cleanup() {
     if(remote_tcp_input_settings != nullptr) { 
         delete remote_tcp_input_settings;
     }
+
+    if(rfnm_input_settings != nullptr) { 
+        delete rfnm_input_settings;
+    }
     if(sdr_play_settings != nullptr) { 
         delete sdr_play_settings;
     }
@@ -468,6 +476,8 @@ SWGDeviceSettings::fromJsonObject(QJsonObject &pJson) {
     ::SWGSDRangel::setValue(&remote_input_settings, pJson["remoteInputSettings"], "SWGRemoteInputSettings", "SWGRemoteInputSettings");
     
     ::SWGSDRangel::setValue(&remote_tcp_input_settings, pJson["remoteTCPInputSettings"], "SWGRemoteTCPInputSettings", "SWGRemoteTCPInputSettings");
+    
+    ::SWGSDRangel::setValue(&rfnm_input_settings, pJson["rfnmInputSettings"], "SWGRFNMInputSettings", "SWGRFNMInputSettings");
     
     ::SWGSDRangel::setValue(&sdr_play_settings, pJson["sdrPlaySettings"], "SWGSDRPlaySettings", "SWGSDRPlaySettings");
     
@@ -619,6 +629,9 @@ SWGDeviceSettings::asJsonObject() {
     }
     if((remote_tcp_input_settings != nullptr) && (remote_tcp_input_settings->isSet())){
         toJsonValue(QString("remoteTCPInputSettings"), remote_tcp_input_settings, obj, QString("SWGRemoteTCPInputSettings"));
+    }
+    if((rfnm_input_settings != nullptr) && (rfnm_input_settings->isSet())){
+        toJsonValue(QString("rfnmInputSettings"), rfnm_input_settings, obj, QString("SWGRFNMInputSettings"));
     }
     if((sdr_play_settings != nullptr) && (sdr_play_settings->isSet())){
         toJsonValue(QString("sdrPlaySettings"), sdr_play_settings, obj, QString("SWGSDRPlaySettings"));
@@ -1019,6 +1032,16 @@ SWGDeviceSettings::setRemoteTcpInputSettings(SWGRemoteTCPInputSettings* remote_t
     this->m_remote_tcp_input_settings_isSet = true;
 }
 
+SWGRFNMInputSettings*
+SWGDeviceSettings::getRfnmInputSettings() {
+    return rfnm_input_settings;
+}
+void
+SWGDeviceSettings::setRfnmInputSettings(SWGRFNMInputSettings* rfnm_input_settings) {
+    this->rfnm_input_settings = rfnm_input_settings;
+    this->m_rfnm_input_settings_isSet = true;
+}
+
 SWGSDRPlaySettings*
 SWGDeviceSettings::getSdrPlaySettings() {
     return sdr_play_settings;
@@ -1274,6 +1297,9 @@ SWGDeviceSettings::isSet(){
             isObjectUpdated = true; break;
         }
         if(remote_input_settings && remote_input_settings->isSet()){
+            isObjectUpdated = true; break;
+        }
+        if(rfnm_input_settings && rfnm_input_settings->isSet()){
             isObjectUpdated = true; break;
         }
         if(remote_tcp_input_settings && remote_tcp_input_settings->isSet()){

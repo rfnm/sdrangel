@@ -53,6 +53,8 @@ DeviceReport:
       $ref: "/doc/swagger/include/RemoteInput.yaml#/RemoteInputReport"
     remoteTCPInputReport:
       $ref: "/doc/swagger/include/RemoteTCPInput.yaml#/RemoteTCPInputReport"
+    rfnmInputReport:
+      $ref: "/doc/swagger/include/RFNMInput.yaml#/RFNMInputReport"
     sdrPlayReport:
       $ref: "/doc/swagger/include/SDRPlay.yaml#/SDRPlayReport"
     sdrPlayV3Report:

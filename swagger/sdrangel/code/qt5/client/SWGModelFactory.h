@@ -305,6 +305,8 @@
 #include "SWGRemoteTCPInputReport.h"
 #include "SWGRemoteTCPInputSettings.h"
 #include "SWGRemoteTCPSinkSettings.h"
+#include "SWGRFNMInputReport.h"
+#include "SWGRFNMInputSettings.h"
 #include "SWGRigCtlServerActions.h"
 #include "SWGRigCtlServerReport.h"
 #include "SWGRigCtlServerSettings.h"
@@ -1854,6 +1856,16 @@ namespace SWGSDRangel {
     }
     if(QString("SWGRemoteTCPSinkSettings").compare(type) == 0) {
       SWGRemoteTCPSinkSettings *obj = new SWGRemoteTCPSinkSettings();
+      obj->init();
+      return obj;
+    }
+    if(QString("SWGRFNMInputReport").compare(type) == 0) {
+      SWGRFNMInputReport *obj = new SWGRFNMInputReport();
+      obj->init();
+      return obj;
+    }
+    if(QString("SWGRFNMInputSettings").compare(type) == 0) {
+      SWGRFNMInputSettings *obj = new SWGRFNMInputSettings();
       obj->init();
       return obj;
     }

@@ -1,0 +1,86 @@
+RFNMInputSettings:
+  description: RFNM
+  properties:
+    title:
+      type: string
+    centerFrequency:
+      type: integer
+      format: int64
+    devSampleRate:
+      description: Device sample rate in S/s. Any value in 1 kHz steps within the device range
+      type: integer
+    log2Decim:
+      description: Software decimation
+      type: integer
+    lpfBW:
+      description: RFIC low pass filter bandwidth in Hz. 0 means automatic (tracks the sample rate)
+      type: integer
+    gain:
+      description: Channel gain in dB
+      type: integer
+    antennaPath:
+      description: librfnm RF path name. Empty means the channel preferred path
+      type: string
+    fmNotch:
+      description: FM broadcast band notch filter (1 for on, 0 for off)
+      type: integer
+    biasTee:
+      description: Antenna bias tee (1 for on, 0 for off)
+      type: integer
+    autoDCOffset:
+      description: librfnm stream automatic DC offset removal (1 for on, 0 for off)
+      type: integer
+    dcBlock:
+      description: Software DC blocker (1 for on, 0 for off)
+      type: integer
+    iqCorrection:
+      description: Software IQ imbalance correction (1 for on, 0 for off)
+      type: integer
+    transport:
+      description: >
+        Transport override
+          * auto - use the transport of the enumerated device
+          * usb
+          * eth
+          * local
+      type: string
+    address:
+      description: Device address when the transport is overridden. USB serial or TCP IPv4 address
+      type: string
+    useReverseAPI:
+      description: Synchronize with reverse API (1 for yes, 0 for no)
+      type: integer
+    reverseAPIAddress:
+      type: string
+    reverseAPIPort:
+      type: integer
+    reverseAPIDeviceIndex:
+      type: integer
+
+RFNMInputReport:
+  description: RFNM
+  properties:
+    success:
+      description: 1 if the device was reachable else 0
+      type: integer
+    streamActive:
+      description: 1 if the stream is running else 0
+      type: integer
+    packetsOK:
+      description: Cumulative count of stream packets received
+      type: integer
+      format: int64
+    packetsDropped:
+      description: Cumulative count of stream packets dropped by the transport. A rising count means the transport cannot sustain the sample rate
+      type: integer
+      format: int64
+    sampleRateMin:
+      type: integer
+      format: int64
+    sampleRateMax:
+      type: integer
+      format: int64
+    antennaPaths:
+      type: array
+      items:
+        type: string

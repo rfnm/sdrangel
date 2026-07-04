@@ -84,6 +84,12 @@ else()
     message(STATUS "Not building plutosdrinput (ENABLE_IIO=${ENABLE_IIO} LIBIIO_FOUND=${LIBIIO_FOUND})")
 endif()
 
+if(ENABLE_RFNM AND LIBRFNM_FOUND)
+    add_subdirectory(rfnminput)
+else()
+    message(STATUS "Not building rfnminput (ENABLE_RFNM=${ENABLE_RFNM} LIBRFNM_FOUND=${LIBRFNM_FOUND})")
+endif()
+
 if(ENABLE_RTLSDR AND LIBRTLSDR_FOUND)
     add_subdirectory(rtlsdr)
 else()

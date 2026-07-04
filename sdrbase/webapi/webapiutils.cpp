@@ -128,6 +128,7 @@ const QMap<QString, QString> WebAPIUtils::m_deviceIdToSettingsKey = {
     {"sdrangel.samplesource.localinput", "localInputSettings"},
     {"sdrangel.samplesink.localoutput", "localOutputSettings"},
     {"sdrangel.samplesource.localoutput", "localOutputSettings"}, // remap
+    {"sdrangel.samplesource.rfnminput", "rfnmInputSettings"},
     {"sdrangel.samplemimo.metismiso", "metisMISOSettings"},
     {"sdrangel.samplesource.perseus", "perseusSettings"},
     {"sdrangel.samplesource.plutosdr", "plutoSdrInputSettings"},
@@ -247,6 +248,7 @@ const QMap<QString, QString> WebAPIUtils::m_sourceDeviceHwIdToSettingsKey = {
     {"LocalInput", "localInputSettings"},
     {"Perseus", "perseusSettings"},
     {"PlutoSDR", "plutoSdrInputSettings"},
+    {"RFNM", "rfnmInputSettings"},
     {"RTLSDR", "rtlSdrSettings"},
     {"RemoteInput", "remoteInputSettings"},
     {"RemoteTCPInput", "remoteTCPInputSettings"},

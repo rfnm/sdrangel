@@ -78,6 +78,8 @@ DeviceSettings:
       $ref: "http://swgserver:8081/api/swagger/include/RemoteInput.yaml#/RemoteInputSettings"
     remoteTCPInputSettings:
       $ref: "http://swgserver:8081/api/swagger/include/RemoteTCPInput.yaml#/RemoteTCPInputSettings"
+    rfnmInputSettings:
+      $ref: "http://swgserver:8081/api/swagger/include/RFNMInput.yaml#/RFNMInputSettings"
     sdrPlaySettings:
       $ref: "http://swgserver:8081/api/swagger/include/SDRPlay.yaml#/SDRPlaySettings"
     sdrPlayV3Settings:

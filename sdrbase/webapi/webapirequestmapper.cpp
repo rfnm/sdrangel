@@ -5172,6 +5172,11 @@ bool WebAPIRequestMapper::getDeviceSettings(
             deviceSettings->setRemoteTcpInputSettings(new SWGSDRangel::SWGRemoteTCPInputSettings());
             deviceSettings->getRemoteTcpInputSettings()->fromJsonObject(settingsJsonObject);
         }
+        else if (deviceSettingsKey == "rfnmInputSettings")
+        {
+            deviceSettings->setRfnmInputSettings(new SWGSDRangel::SWGRFNMInputSettings());
+            deviceSettings->getRfnmInputSettings()->fromJsonObject(settingsJsonObject);
+        }
         else if (deviceSettingsKey == "localInputSettings")
         {
             deviceSettings->setLocalInputSettings(new SWGSDRangel::SWGLocalInputSettings());
@@ -5530,6 +5535,7 @@ void WebAPIRequestMapper::resetDeviceSettings(SWGSDRangel::SWGDeviceSettings& de
     deviceSettings.setRemoteOutputSettings(nullptr);
     deviceSettings.setRemoteInputSettings(nullptr);
     deviceSettings.setRemoteTcpInputSettings(nullptr);
+    deviceSettings.setRfnmInputSettings(nullptr);
     deviceSettings.setSdrPlaySettings(nullptr);
     deviceSettings.setSdrPlayV3Settings(nullptr);
     deviceSettings.setTestSourceSettings(nullptr);
@@ -5554,6 +5560,7 @@ void WebAPIRequestMapper::resetDeviceReport(SWGSDRangel::SWGDeviceReport& device
     deviceReport.setRemoteOutputReport(nullptr);
     deviceReport.setRemoteInputReport(nullptr);
     deviceReport.setRemoteTcpInputReport(nullptr);
+    deviceReport.setRfnmInputReport(nullptr);
     deviceReport.setSdrPlayReport(nullptr);
     deviceReport.setSdrPlayV3Report(nullptr);
     deviceReport.setUsrpOutputReport(nullptr);

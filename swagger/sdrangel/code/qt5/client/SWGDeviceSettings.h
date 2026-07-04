@@ -55,6 +55,7 @@
 #include "SWGRemoteInputSettings.h"
 #include "SWGRemoteOutputSettings.h"
 #include "SWGRemoteTCPInputSettings.h"
+#include "SWGRFNMInputSettings.h"
 #include "SWGRtlSdrSettings.h"
 #include "SWGSDRPlaySettings.h"
 #include "SWGSDRPlayV3Settings.h"
@@ -193,6 +194,9 @@ public:
 
     SWGRemoteTCPInputSettings* getRemoteTcpInputSettings();
     void setRemoteTcpInputSettings(SWGRemoteTCPInputSettings* remote_tcp_input_settings);
+
+    SWGRFNMInputSettings* getRfnmInputSettings();
+    void setRfnmInputSettings(SWGRFNMInputSettings* rfnm_input_settings);
 
     SWGSDRPlaySettings* getSdrPlaySettings();
     void setSdrPlaySettings(SWGSDRPlaySettings* sdr_play_settings);
@@ -347,6 +351,9 @@ private:
 
     SWGRemoteTCPInputSettings* remote_tcp_input_settings;
     bool m_remote_tcp_input_settings_isSet;
+
+    SWGRFNMInputSettings* rfnm_input_settings;
+    bool m_rfnm_input_settings_isSet;
 
     SWGSDRPlaySettings* sdr_play_settings;
     bool m_sdr_play_settings_isSet;
