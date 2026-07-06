@@ -254,22 +254,10 @@ bool RFNMInput::startStream()
         return false;
     }
 
-    // Channels left enabled by a previous session block stream creation, so force
-    // everything off first. The full configuration is applied right after anyway.
-    uint16_t applyMask = 0;
-
-    for (uint32_t i = 0; i < m_dev->get_rx_channel_count(); i++)
-    {
-        if (m_dev->get_rx_channel(i)->enable != RFNM_CH_RF_OFF)
-        {
-            m_dev->set_rx_channel_status(i, RFNM_CH_RF_OFF, RFNM_CH_STREAM_AUTO, false);
-            applyMask |= rfnm::rx_channel_apply_flags[i];
-        }
-    }
-
-    if (applyMask) {
-        m_dev->apply(applyMask, true, 20000000);
-    }
+    // Channels left enabled by a previous session block stream creation - the driver's
+    // canonical sweep disables exactly those. The full configuration is applied right
+    // after anyway.
+    m_dev->rx_disable_stale_channels(20000000);
 
     stageChannelSettings(channel, m_settings);
 
