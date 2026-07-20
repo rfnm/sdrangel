@@ -571,9 +571,13 @@ bool RFNMInput::handleMessage(const Message& message)
         {
             if (m_dev && m_running)
             {
-                uint64_t ok;
-                uint64_t dropped;
-                m_dev->get_rx_stream_stats(ok, dropped);
+                uint64_t ok = 0;
+                uint64_t dropped = 0;
+                rfnm::health h = {};
+                if (m_dev->get_health(&h) == RFNM_API_OK) {
+                    ok = h.rx_pkts_ok;
+                    dropped = h.rx_pkts_dropped;
+                }
                 MsgReportStreamInfo *report = MsgReportStreamInfo::create(true, ok, dropped);
                 m_deviceAPI->getSamplingDeviceGUIMessageQueue()->push(report);
             }
@@ -905,9 +909,13 @@ void RFNMInput::webapiFormatDeviceReport(SWGSDRangel::SWGDeviceReport& response)
 
     if (m_dev)
     {
-        uint64_t ok;
-        uint64_t dropped;
-        m_dev->get_rx_stream_stats(ok, dropped);
+        rfnm::health h = {};
+        uint64_t ok = 0;
+        uint64_t dropped = 0;
+        if (m_dev->get_health(&h) == RFNM_API_OK) {
+            ok = h.rx_pkts_ok;
+            dropped = h.rx_pkts_dropped;
+        }
         packetsOK = ok;
         packetsDropped = dropped;
         success = true;
